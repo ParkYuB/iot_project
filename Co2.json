@@ -1,1 +1,421 @@
-[]
+[
+    {
+        "id": "56a7e48f6b976c59",
+        "type": "tab",
+        "label": "플로우 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "7193717ab4e92c6f",
+        "type": "io7-hub",
+        "name": "app",
+        "host": "mqtt",
+        "useTLS": true,
+        "knownPort": true,
+        "port": "1883",
+        "tls": "",
+        "clientid": ""
+    },
+    {
+        "id": "660179f70fc04e50",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "app",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "5fc0bdd528f6cd89",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094CE",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "72a3155d0f50b60c",
+        "type": "ui-page",
+        "name": "Page 1",
+        "ui": "660179f70fc04e50",
+        "path": "/page1",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "5fc0bdd528f6cd89",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": true,
+        "disabled": false
+    },
+    {
+        "id": "23e4ad4bf6ac6bda",
+        "type": "ui-group",
+        "name": "Group 1",
+        "page": "72a3155d0f50b60c",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "413075c42393350a",
+        "type": "io7 in",
+        "z": "56a7e48f6b976c59",
+        "name": "",
+        "deviceId": "CO2",
+        "authentication": "7193717ab4e92c6f",
+        "evt": "status",
+        "fmt": "json",
+        "qos": "0",
+        "allDevices": false,
+        "allEvents": false,
+        "allFormats": false,
+        "x": 170,
+        "y": 180,
+        "wires": [
+            [
+                "6515fe5816c8cdb0"
+            ]
+        ]
+    },
+    {
+        "id": "6515fe5816c8cdb0",
+        "type": "function",
+        "z": "56a7e48f6b976c59",
+        "name": "CO2_output",
+        "func": "// 1. 센서 데이터 추출\nvar co2 = msg.payload.d.co2;\nvar tvoc = msg.payload.d.tvoc;\n\n// 2. 각각의 메시지 생성\nvar msg1 = { payload: co2, topic: \"CO2 농도\" };\nvar msg2 = { payload: tvoc, topic: \"TVOC 수치\" };\n\n// 3. 두 개의 출력으로 내보내기 (출력 1: CO2, 출력 2: TVOC)\nreturn [msg1, msg2];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 180,
+        "wires": [
+            [
+                "42a66feeb6f08afb",
+                "723c754b91abcaf0"
+            ],
+            [
+                "255740e7a6726583"
+            ]
+        ]
+    },
+    {
+        "id": "42a66feeb6f08afb",
+        "type": "ui-chart",
+        "z": "56a7e48f6b976c59",
+        "group": "23e4ad4bf6ac6bda",
+        "name": "CO2",
+        "label": "chart",
+        "order": 1,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 650,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "255740e7a6726583",
+        "type": "ui-chart",
+        "z": "56a7e48f6b976c59",
+        "group": "23e4ad4bf6ac6bda",
+        "name": "YVOC",
+        "label": "chart",
+        "order": 2,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 630,
+        "y": 260,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "61d66a766e36f433",
+        "type": "io7 out",
+        "z": "56a7e48f6b976c59",
+        "authentication": "7193717ab4e92c6f",
+        "name": "",
+        "deviceId": "SERVO",
+        "cmd": "power",
+        "fmt": "json",
+        "qos": "0",
+        "retain": "false",
+        "x": 940,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "2a1aa973512130f7",
+        "type": "io7 in",
+        "z": "56a7e48f6b976c59",
+        "name": "",
+        "deviceId": "SERVO",
+        "authentication": "7193717ab4e92c6f",
+        "evt": "power",
+        "fmt": "json",
+        "qos": "0",
+        "allDevices": false,
+        "allEvents": false,
+        "allFormats": false,
+        "x": 150,
+        "y": 360,
+        "wires": [
+            [
+                "358cc2efbf28e3e5",
+                "7fb7ad8d2471d1de"
+            ]
+        ]
+    },
+    {
+        "id": "32c4ca7be96d99e5",
+        "type": "ui-switch",
+        "z": "56a7e48f6b976c59",
+        "name": "Valve",
+        "label": "switch",
+        "group": "23e4ad4bf6ac6bda",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "on",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "off",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "x": 570,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "723c754b91abcaf0",
+        "type": "function",
+        "z": "56a7e48f6b976c59",
+        "name": "discrimination",
+        "func": "// [수정됨] 들어온 값이 바로 CO2 숫자입니다.\nvar co2 = msg.payload; \n\nvar command = {};\n\n// 1. 숫자가 맞는지 확인 (안전장치)\nif (typeof co2 !== 'number') {\n    // 숫자가 아니면 그냥 무시\n    return null; \n}\n\n// 2. 자동화 로직: 1000ppm 기준\nif (co2 > 1000) {\n    command = { \"d\": { \"fan\": \"on\" } };\n    node.status({fill:\"red\", shape:\"dot\", text:\"환기 필요! (\" + co2 + \"ppm)\"});\n} else {\n    command = { \"d\": { \"fan\": \"off\" } };\n    node.status({fill:\"green\", shape:\"dot\", text:\"정상 (\" + co2 + \"ppm)\"});\n}\n\n// 3. 서보모터용 명령어로 포장해서 내보내기\nmsg.payload = command;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 720,
+        "y": 160,
+        "wires": [
+            [
+                "61d66a766e36f433"
+            ]
+        ]
+    },
+    {
+        "id": "358cc2efbf28e3e5",
+        "type": "function",
+        "z": "56a7e48f6b976c59",
+        "name": "conversion",
+        "func": "// 메시지가 오면 안전하게 파싱\nvar status = \"off\"; // 기본값\n\ntry {\n    // 파이썬 코드에서 보낸 구조: {'d': {'fan': 'on/off'}}\n    if (msg.payload.d && msg.payload.d.fan) {\n        status = msg.payload.d.fan;\n    }\n} catch(e) {\n    return null;\n}\n\n// 스위치 노드가 알아듣는 단순 문자열(\"on\" 또는 \"off\")로 변환\nmsg.payload = status;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 360,
+        "wires": [
+            [
+                "32c4ca7be96d99e5",
+                "ef1d5bf0a9ef048d"
+            ]
+        ]
+    },
+    {
+        "id": "ef1d5bf0a9ef048d",
+        "type": "debug",
+        "z": "56a7e48f6b976c59",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 560,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "7fb7ad8d2471d1de",
+        "type": "debug",
+        "z": "56a7e48f6b976c59",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 360,
+        "y": 320,
+        "wires": []
+    }
+]
